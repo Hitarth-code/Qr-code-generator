@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: #f4f4f4;
+        }
+        #box {
+            background: #fff;
+            padding: 25px;
+            width: 350px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            font-size: 17px;
+            margin-top: 10px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 17px;
+            background: #0078ff;
+            border: none;
+            color: #fff;
+            margin-top: 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover { background: #005fcc; }
+        #qrcode { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <h2>Online QR Code Generator</h2>
+
+    <div id="box">
+        <input type="text" id="urlInput" placeholder="Enter URL here">
+        <button onclick="generateQR()">Generate QR</button>
+        <div id="qrcode"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script>
+        function generateQR() {
+            var url = document.getElementById("urlInput").value.trim();
+
+            if (!url) {
+                alert("Please enter a URL!");
+                return;
+            }
+
+            document.getElementById("qrcode").innerHTML = "";
+
+            var qr = new QRious({
+                element: document.createElement("canvas"),
+                value: url,
+                size: 250
+            });
+
+            document.getElementById("qrcode").appendChild(qr.element);
+        }
+    </script>
+
+</body>
+</html>
